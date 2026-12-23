@@ -1,10 +1,6 @@
 # Given an array of strings strs, group all anagrams together into sublists. 
 # You may return the output in any order.
 
-
-
-
-
 class  Anagram():
      def __init__(self):
           pass
@@ -62,3 +58,17 @@ class  Anagram():
 anagram=Anagram()
 
 print(anagram.group_anagrams(["act","pots","tops","cat","stop","hat"]))
+
+
+
+class AnagramOptimal():
+     def __init__(self):
+          pass
+     def group_anagrams(self,strs:list[str]):
+          result={}
+          for item in strs:
+               key=''.join(sorted(item))
+               if key not in result:
+                    result[key]=[]
+               result[key].append(item)
+          return list(result.values())
