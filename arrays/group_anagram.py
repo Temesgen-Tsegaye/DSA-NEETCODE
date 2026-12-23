@@ -67,8 +67,15 @@ class AnagramOptimal():
      def group_anagrams(self,strs:list[str]):
           result={}
           for item in strs:
-               key=''.join(sorted(item))
+               count=[0]*26
+               for char in item:
+                    count[ord(char)-ord('a')]+=1
+               key=tuple(count)
                if key not in result:
                     result[key]=[]
                result[key].append(item)
+               
+               
+
+                
           return list(result.values())
